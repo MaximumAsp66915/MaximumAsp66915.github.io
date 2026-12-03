@@ -6,7 +6,7 @@
 window.SITE_CONFIG = {
   server: "",
   local: "",
-  prod: "https://enzyme-discussed-dans-asp.trycloudflare.com",
+  prod: "https://consultants-florence-sealed-knife.trycloudflare.com",
 };
 (function (c) {
   const onLocalhost = ["localhost", "127.0.0.1"].includes(location.hostname);
