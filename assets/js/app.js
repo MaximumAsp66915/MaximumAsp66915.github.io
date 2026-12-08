@@ -121,7 +121,7 @@
     const list = h("div", { class: "projects" }, cards.map(c => c.el));
 
     function refresh() {
-      chipBox.replaceChildren(...["all", "hardware", "embedded", "software", "data"].map(t =>
+      chipBox.replaceChildren(...["all", "research", "hardware", "embedded", "software", "data"].map(t =>
         h("button", { type: "button", class: "chip", "aria-pressed": String(state.tag === t), onclick: () => { state.tag = t; track("click", "filter-" + t); refresh(); } }, t[0].toUpperCase() + t.slice(1))));
       techChip.replaceChildren(...(state.tech ? [h("button", { type: "button", class: "chip x", onclick: () => { state.tech = null; refresh(); } }, "Tech: " + state.tech)] : []));
       const needle = state.q.trim().toLowerCase();
@@ -171,10 +171,10 @@
       h("h2", {}, p.title),
       flowEl(p.flow),
       p.extras ? h("div", { class: "extras" }, p.extras.map(t => h("span", { class: "pill" }, t))) : null,
-      h("div", { class: "facts" }, p.facts.map(([n, label, dec, comma]) =>
+      !p.facts.length ? null : h("div", { class: "facts" }, p.facts.map(([n, label, dec, comma]) =>
         h("div", { class: "fact" }, h("b", { "data-to": n, "data-dec": dec || 0, "data-comma": comma ? "1" : null }, "0"), h("span", {}, label)))),
       h("ul", { class: "points" }, p.points.map(t => h("li", {}, t))),
-      h("div", { class: "chips", style: "margin:.6rem 0" }, p.tech.map(t =>
+      !p.tech.length ? null : h("div", { class: "chips", style: "margin:.6rem 0" }, p.tech.map(t =>
         h("button", { class: "chip", type: "button", title: "Show projects using " + t, onclick: () => { state.tech = t; state.tag = "all"; state.q = ""; track("click", "tech-" + t); modal.close(); showProjects(); } }, t))),
       p.links.length ? h("div", { class: "actions" }, p.links.map(([label, href, tid], n) => ext(label + " ↗", href, tid, n === 0 ? "btn" : "btn ghost"))) : null,
       h("div", { class: "nav" }, h("button", { type: "button", onclick: () => step(-1) }, "← Previous"), h("button", { type: "button", onclick: () => step(1) }, "Next →"))));
